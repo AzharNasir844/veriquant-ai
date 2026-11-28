@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { NotImplemented } from "@/components/layout/not-implemented";
+import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = { title: "Log in" };
 
 export default function Page() {
-  return <NotImplemented title="Log in" phase="Phase 4" summary="Authentication is not implemented yet." />;
+  return (
+    <section className="container py-12 sm:py-16">
+      <LoginForm />
+    </section>
+  );
 }

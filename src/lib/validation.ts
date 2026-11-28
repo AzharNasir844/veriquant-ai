@@ -38,3 +38,32 @@ export const verifyRequestSchema = z
     }
   });
 export type VerifyRequest = z.infer<typeof verifyRequestSchema>;
+
+// ---------------------------------------------------------------------------
+// Auth schemas (shared by the browser forms and the /api/auth/* routes)
+// ---------------------------------------------------------------------------
+const emailField = z.string().trim().toLowerCase().min(1, "Email is required.").email("Enter a valid email address.");
+
+const passwordField = z
+  .string()
+  .min(8, "Password must be at least 8 characters.")
+  .max(72, "Password must be 72 characters or fewer.")
+  .regex(/[A-Za-z]/, "Password must contain at least one letter.")
+  .regex(/\d/, "Password must contain at least one number.");
+
+export const registerApiSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters.").max(100, "Name must be 100 characters or fewer."),
+  email: emailField,
+  password: passwordField,
+});
+
+export const registerFormSchema = registerApiSchema
+  .extend({ confirmPassword: z.string().min(1, "Please confirm your password.") })
+  .refine((v) => v.password === v.confirmPassword, { path: ["confirmPassword"], message: "Passwords do not match." });
+export type RegisterFormValues = z.infer<typeof registerFormSchema>;
+
+export const loginSchema = z.object({
+  email: emailField,
+  password: z.string().min(1, "Password is required."),
+});
+export type LoginValues = z.infer<typeof loginSchema>;

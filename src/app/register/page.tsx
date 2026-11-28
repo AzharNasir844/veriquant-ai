@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { NotImplemented } from "@/components/layout/not-implemented";
+import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata: Metadata = { title: "Create account" };
 
 export default function Page() {
-  return <NotImplemented title="Create account" phase="Phase 4" summary="Registration is not implemented yet." />;
+  return (
+    <section className="container py-12 sm:py-16">
+      <RegisterForm />
+    </section>
+  );
 }
